@@ -56,6 +56,18 @@ export default [
 		icon: 'TableOutlined',
 		component: './Manage',
 	},
+	{
+		path: 'bai-1-TH',
+		name: 'Bài 1 Thực Hành',
+		icon: 'TableOutlined',
+		component: './Game',
+	},
+	{
+		path: 'bai-2-TH',
+		name: 'Bài 2 Thực Hành',
+		icon: "TableOutlined",
+		component: './Bai2TH',
+	},
 
 
 	// DANH MUC HE THONG
