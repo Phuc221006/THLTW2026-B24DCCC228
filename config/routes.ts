@@ -1,5 +1,4 @@
-﻿import component from "@/locales/en-US/component";
-
+﻿
 export default [
 	{
 		path: '/user',
@@ -51,23 +50,36 @@ export default [
         component: './Product',
     },
 	{
-		path: 'bai-tap-2',
+		path: '/bai-tap-2',
 		name: 'Bài tập 2',
 		icon: 'TableOutlined',
 		component: './Manage',
 	},
 	{
-		path: 'bai-1-TH',
+		path: '/bai-1-TH',
 		name: 'Bài 1 Thực Hành',
 		icon: 'TableOutlined',
 		component: './Game',
 	},
 	{
-		path: 'bai-2-TH',
+		path: '/bai-2-TH',
 		name: 'Bài 2 Thực Hành',
 		icon: "TableOutlined",
 		component: './Bai2TH',
 	},
+	{
+		path: '/bai-th1-2',
+		name: 'Bài TH 1 buổi 2',
+		icon: "TableOutlined",
+		component: './BT1_2',
+	},
+	{
+		path: '/bai-th2-2',
+		name: 'Bài TH 2 buổi 2',
+		icon: "TableOutlined",
+		component: './BT2_2',
+	},
+	
 
 
 	// DANH MUC HE THONG
@@ -88,17 +100,17 @@ export default [
 		path: '/notification',
 		routes: [
 			{
-				path: './subscribe',
+				path: '/notification/subscribe',
 				exact: true,
 				component: './ThongBao/Subscribe',
 			},
 			{
-				path: './check',
+				path: '/notification/check',
 				exact: true,
 				component: './ThongBao/Check',
 			},
 			{
-				path: './',
+				path: '/notification',
 				exact: true,
 				component: './ThongBao/NotifOneSignal',
 			},
@@ -108,6 +120,7 @@ export default [
 	},
 	{
 		path: '/',
+		redirect: '/dashboard',
 	},
 	{
 		path: '/403',
