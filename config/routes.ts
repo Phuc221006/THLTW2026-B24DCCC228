@@ -79,6 +79,12 @@ export default [
 		icon: "TableOutlined",
 		component: './BT2_2',
 	},
+	{
+		path: '/bai-th1-3',
+		name: 'Bài TH 1 buổi 3',
+		icon: "TableOutlined",
+		component: './BT1_3',
+	},
 	
 
 
