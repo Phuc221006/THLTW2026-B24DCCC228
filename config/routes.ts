@@ -91,6 +91,12 @@ export default [
 		icon: "TableOutlined",
 		component: './BT1_4',
 	},
+	{
+		path: "/bai-th1-5",
+		name: 'Bài TH 1 buổi 5',
+		icon: "TableOutlined",
+		component: './BT1_5',
+	},
 
 
 	// DANH MUC HE THONG
