@@ -32,8 +32,6 @@ import {
   UndoOutlined,
 } from '@ant-design/icons';
 import dayjs from 'dayjs';
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip, Legend, ResponsiveContainer } from 'recharts';
-import styles from './index.less';
 
 // ==================== MODELS ====================
 // Club Model
@@ -694,7 +692,7 @@ const ClubManagementPage = () => {
 
   // ==================== RENDER ====================
   return (
-    <div className={styles.clubManagementContainer}>
+    <div style={{ padding: 24 }}>
       <Card title="Hệ thống Quản lý Câu lạc bộ" bordered={false}>
         {/* Statistics */}
         <Row gutter={16} style={{ marginBottom: '24px' }}>
@@ -737,20 +735,20 @@ const ClubManagementPage = () => {
         </Row>
 
         {/* Chart */}
-        <Card title="Biểu đồ Đơn đăng ký theo Câu lạc bộ" style={{ marginBottom: '24px' }}>
+        <Card title="Thống kê Đơn đăng ký theo Câu lạc bộ" style={{ marginBottom: '24px' }}>
           {statistics.clubStats.length > 0 ? (
-            <ResponsiveContainer width="100%" height={300}>
-              <BarChart data={statistics.clubStats} margin={{ top: 20, right: 30, left: 0, bottom: 60 }}>
-                <CartesianGrid strokeDasharray="3 3" />
-                <XAxis dataKey="clubName" angle={-45} textAnchor="end" height={100} />
-                <YAxis />
-                <RechartsTooltip />
-                <Legend />
-                <Bar dataKey="pending" fill="#faad14" name="Chờ duyệt" />
-                <Bar dataKey="approved" fill="#52c41a" name="Được duyệt" />
-                <Bar dataKey="rejected" fill="#f5222d" name="Bị từ chối" />
-              </BarChart>
-            </ResponsiveContainer>
+            <Table
+              columns={[
+                { title: 'Câu lạc bộ', dataIndex: 'clubName', key: 'clubName' },
+                { title: 'Chờ duyệt', dataIndex: 'pending', key: 'pending' },
+                { title: 'Đã duyệt', dataIndex: 'approved', key: 'approved' },
+                { title: 'Bị từ chối', dataIndex: 'rejected', key: 'rejected' },
+              ]}
+              dataSource={statistics.clubStats}
+              rowKey="clubName"
+              pagination={false}
+              size="small"
+            />
           ) : (
             <Empty description="Chưa có dữ liệu" />
           )}
