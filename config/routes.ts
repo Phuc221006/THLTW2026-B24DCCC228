@@ -103,6 +103,12 @@ export default [
 		icon: "TableOutlined",
 		component: './BT1_6',
 	},
+	{
+		path: "/kiem-tra-giua-ky",
+		name: 'Kiểm tra giữa kỳ',
+		icon: "TableOutlined",
+		component: './KTGK',
+	},
 
 
 	// DANH MUC HE THONG
