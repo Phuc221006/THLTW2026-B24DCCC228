@@ -124,7 +124,7 @@ const defaultBudget: BudgetState = {
 const getNextId = () => Date.now().toString() + Math.random().toString(36).slice(2, 6);
 
 const estimateTravelTime = (from: Destination | undefined, to: Destination | undefined) => {
-  if (!from || !to) {
+  if (from === undefined || to === undefined) {
     return 0;
   }
   if (from.location === to.location) {
@@ -142,7 +142,7 @@ const BT1_6: React.FC = () => {
   const [searchRating, setSearchRating] = React.useState<number>(0);
   const [sortBy, setSortBy] = React.useState<'priceAsc' | 'priceDesc' | 'ratingDesc'>('ratingDesc');
   const [itinerary, setItinerary] = React.useState<ItineraryItem[]>([]);
-  const [selectedDestinationId, setSelectedDestinationId] = React.useState<string>(initialDestinations[0]?.id || '');
+  const [selectedDestinationId, setSelectedDestinationId] = React.useState<string>(initialDestinations[0]?.id ?? '');
   const [notes, setNotes] = React.useState('');
   const [budget, setBudget] = React.useState<BudgetState>(defaultBudget);
   const [adminModalVisible, setAdminModalVisible] = React.useState(false);
@@ -168,12 +168,12 @@ const BT1_6: React.FC = () => {
   const itineraryCost = React.useMemo(() => {
     const travelHours = itinerary.reduce((total, item, index) => {
       const current = destinations.find((d) => d.id === item.destinationId);
-      const previous = itinerary[index - 1] ? destinations.find((d) => d.id === itinerary[index - 1].destinationId) : undefined;
+    const previous = itinerary[index - 1] !== undefined ? destinations.find((d) => d.id === itinerary[index - 1].destinationId) : undefined;
       return total + estimateTravelTime(previous, current);
     }, 0);
     const destinationCost = itinerary.reduce((sum, item) => {
       const dest = destinations.find((d) => d.id === item.destinationId);
-      return sum + (dest?.price || 0);
+    return sum + (dest?.price ?? 0);
     }, 0);
     return {
       destinationCost,
@@ -191,7 +191,7 @@ const BT1_6: React.FC = () => {
     };
     itinerary.forEach((item) => {
       const dest = destinations.find((d) => d.id === item.destinationId);
-      if (dest) {
+    if (dest !== undefined) {
         base[dest.category] += dest.price;
         base.Transport += estimateTravelTime(undefined, dest) * 2;
       }
@@ -211,7 +211,7 @@ const BT1_6: React.FC = () => {
           category,
           allocated: alloc,
           spent,
-          percent: alloc ? Math.min(100, Math.round((spent / alloc) * 100)) : 0,
+        percent: alloc !== 0 ? Math.min(100, Math.round((spent / alloc) * 100)) : 0,
         };
       }),
     [budget, budgetDistribution]
@@ -224,7 +224,7 @@ const BT1_6: React.FC = () => {
       key: 'destination',
       render: (_: any, record: ItineraryItem) => {
         const dest = destinations.find((item) => item.id === record.destinationId);
-        return dest ? `${dest.name} (${dest.location})` : 'Không xác định';
+        return dest !== undefined ? `${dest.name} (${dest.location})` : 'Không xác định';
       },
     },
     { title: 'Ghi chú', dataIndex: 'notes', key: 'notes', ellipsis: true },
@@ -290,7 +290,7 @@ const BT1_6: React.FC = () => {
   }
 
   function addItineraryItem() {
-    if (!selectedDestinationId) {
+    if (selectedDestinationId === '') {
       message.error('Vui lòng chọn điểm đến.');
       return;
     }
@@ -335,7 +335,7 @@ const BT1_6: React.FC = () => {
     };
 
     setDestinations((prev) => {
-      if (editingDestination) {
+      if (editingDestination !== null) {
         return prev.map((item) => (item.id === editingDestination.id ? payload : item));
       }
       return [payload, ...prev];
@@ -343,7 +343,7 @@ const BT1_6: React.FC = () => {
     setAdminModalVisible(false);
     setEditingDestination(null);
     form.resetFields();
-    message.success(editingDestination ? 'Cập nhật điểm đến thành công.' : 'Thêm điểm đến mới thành công.');
+    message.success(editingDestination !== null ? 'Cập nhật điểm đến thành công.' : 'Thêm điểm đến mới thành công.');
   }
 
   function handleDecreaseBudget(category: BudgetCategory) {
@@ -478,7 +478,7 @@ const BT1_6: React.FC = () => {
                 <Statistic title="Thời gian di chuyển" value={`${itineraryCost.travelHours} phút`} style={{ marginTop: 12 }} />
               </Card>
               <Card title="Chọn điểm đến hiện tại">
-                {selectedDestination ? (
+                {selectedDestination !== undefined ? (
                   <>
                     <img src={selectedDestination.image} alt={selectedDestination.name} style={{ width: '100%', borderRadius: 8, objectFit: 'cover', marginBottom: 12, height: 180 }} />
                     <Text strong>{selectedDestination.name}</Text>
@@ -569,8 +569,8 @@ const BT1_6: React.FC = () => {
       </Tabs>
 
       <Modal
-        title={editingDestination ? 'Chỉnh sửa điểm đến' : 'Thêm điểm đến'}
-        visible={adminModalVisible}
+        title={editingDestination !== null ? 'Chỉnh sửa điểm đến' : 'Thêm điểm đến'}
+        open={adminModalVisible}
         onCancel={() => {
           setAdminModalVisible(false);
           setEditingDestination(null);

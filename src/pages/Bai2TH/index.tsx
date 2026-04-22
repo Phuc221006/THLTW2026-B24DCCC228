@@ -50,7 +50,7 @@ const STORAGE_KEYS = {
 function load<T>(key: string, defaultValue: T): T {
   try {
     const raw = localStorage.getItem(key);
-    if (!raw) return defaultValue;
+    if (raw === null) return defaultValue;
     return JSON.parse(raw) as T;
   } catch {
     return defaultValue;
@@ -115,7 +115,7 @@ const Bai2TH: React.FC = () => {
     setCatModalVisible(true);
   };
   const saveCategory = (values: any) => {
-    if (editingCat) {
+    if (editingCat !== null) {
       setCategories((prev) =>
         prev.map((c) => (c.id === editingCat.id ? { ...c, ...values } : c)),
       );
@@ -154,10 +154,10 @@ const Bai2TH: React.FC = () => {
       name: values.name,
       datetime: values.datetime,
       duration: values.duration,
-      notes: values.notes || '',
+      notes: values.notes ?? '',
       note: values.note,
     };
-    if (editingItem) {
+    if (editingItem !== null) {
       setItems((prev) =>
         prev.map((i) => (i.id === editingItem.id ? payload : i)),
       );
@@ -179,12 +179,12 @@ const Bai2TH: React.FC = () => {
   const saveGoal = (values: any) => {
     const payload: Goal = {
       id: editingGoal ? editingGoal.id : Date.now().toString(),
-      categoryId: values.categoryId || null,
+      categoryId: values.categoryId ?? null,
       targetMinutes: values.targetMinutes,
       month: values.month.format('YYYY-MM'),
       isCompleted: editingGoal ? editingGoal.isCompleted : false,
     };
-    if (editingGoal) {
+    if (editingGoal !== null) {
       setGoals((prev) => prev.map((x) => (x.id === payload.id ? payload : x)));
     } else {
       setGoals((prev) => [...prev, payload]);
@@ -234,8 +234,8 @@ const Bai2TH: React.FC = () => {
             ]}
           />
           <Modal
-            visible={catModalVisible}
-            title={editingCat ? 'Sửa danh mục' : 'Thêm môn học'}
+            open={catModalVisible}
+            title={editingCat !== null ? 'Sửa danh mục' : 'Thêm môn học'}
             onCancel={() => setCatModalVisible(false)}
             onOk={() => catForm.submit()}
           >
@@ -261,7 +261,7 @@ const Bai2TH: React.FC = () => {
               {
                 title: 'Tên môn',
                 render: (_, r) =>
-                  categories.find((c) => c.id === r.categoryId)?.name || 'Không xác định',
+                  categories.find((c) => c.id === r.categoryId)?.name ?? 'Không xác định',
               },
               
               {
@@ -290,8 +290,8 @@ const Bai2TH: React.FC = () => {
             ]}
           />
           <Modal
-            visible={itemModalVisible}
-            title={editingItem ? 'Sửa tiến độ' : 'Thêm tiến độ'}
+            open={itemModalVisible}
+            title={editingItem !== null ? 'Sửa tiến độ' : 'Thêm tiến độ'}
             onCancel={() => setItemModalVisible(false)}
             onOk={() => itemForm.submit()}
           >
@@ -348,7 +348,7 @@ const Bai2TH: React.FC = () => {
                 title: 'Tên môn',
                 render: (_, r) =>
                   r.categoryId
-                    ? categories.find((c) => c.id === r.categoryId)?.name || '---'
+                    ? categories.find((c) => c.id === r.categoryId)?.name ?? '---'
                     : 'Tổng cộng',
               },
               {
@@ -379,8 +379,8 @@ const Bai2TH: React.FC = () => {
             ]}
           />
           <Modal
-            visible={goalModalVisible}
-            title={editingGoal ? 'Sửa mục tiêu' : 'Thêm mục tiêu'}
+            open={goalModalVisible}
+            title={editingGoal !== null ? 'Sửa mục tiêu' : 'Thêm mục tiêu'}
             onCancel={() => setGoalModalVisible(false)}
             onOk={() => goalForm.submit()}
           >

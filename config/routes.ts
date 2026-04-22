@@ -1,4 +1,4 @@
-﻿
+
 export default [
 	{
 		path: '/user',
@@ -108,6 +108,12 @@ export default [
 		name: 'Kiểm tra giữa kỳ',
 		icon: "TableOutlined",
 		component: './KTGK',
+	},
+	{
+		path: "/bai-th1-7",
+		name: 'Bài TH 1 buổi 7',
+		icon: "TableOutlined",
+		component: './BT1_7',
 	},
 
 
