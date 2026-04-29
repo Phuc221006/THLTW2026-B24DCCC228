@@ -1,4 +1,4 @@
-
+﻿
 export default [
 	{
 		path: '/user',
@@ -114,6 +114,12 @@ export default [
 		name: 'Bài TH 1 buổi 7',
 		icon: "TableOutlined",
 		component: './BT1_7',
+	},
+	{
+		path: "/bai-th1-8",
+		name: 'Bài TH 1 buổi 8',
+		icon: "TableOutlined",
+		component: './BT1_8',
 	},
 
 
