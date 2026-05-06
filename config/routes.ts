@@ -1,4 +1,5 @@
-﻿
+﻿import path from "path";
+
 export default [
 	{
 		path: '/user',
@@ -121,7 +122,12 @@ export default [
 		icon: "TableOutlined",
 		component: './BT1_8',
 	},
-
+	{
+		path: "/bai-th1-9",
+		name: 'Bài TH 1 buổi 9',
+		icon: "TableOutlined",
+		component: './BT1_9',
+	},
 
 	// DANH MUC HE THONG
 	// {
